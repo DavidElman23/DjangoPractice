@@ -1,0 +1,18 @@
+<form method="POST">
+  {% csrf_token %}
+  <p>
+    <label for="comment">Comment:</label>
+    <textarea name="comment" required class="form-control" id="comment">{{ template_data.review.comment }}</textarea>
+  </p>
+  <p>
+  <label for="like">Like this movie?</label>
+  <input type="checkbox" name="like" id="like"
+         {% if template_data.review.like %}checked{% endif %}>
+</p>
+
+  <div class="text-start">
+    <button type="submit" class="btn bg-dark text-white">
+      Edit Review
+    </button>
+  </div>
+</form>
