@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-3">
+  <h2>Top Comments</h2>
+  <hr>
+  {% for review in reviews %}
+    <div class="card p-2 mb-2">
+      <p>{{ review.comment }}</p>
+      <small>By {{ review.user.username }}</small>
+      <p>Karma: {{ review.karma }}</p>
+    </div>
+  {% empty %}
+    <p>No reviews yet!</p>
+  {% endfor %}
+</div>
+{% endblock %}
